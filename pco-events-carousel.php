@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       PCO Events Carousel
- * Plugin URI:        https://github.com/your-org/pco-events-carousel
+ * Plugin URI:        https://github.com/Fairview-Baptist-Tabernacle-Church/pco-events-carousel
  * Description:       Displays upcoming Planning Center Online events visible in Church Center as an interactive image carousel. Use the shortcode [pco_events_carousel] to embed it anywhere.
  * Version:           1.0.0
  * Requires at least: 5.8
