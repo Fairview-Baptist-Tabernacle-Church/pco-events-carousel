@@ -120,6 +120,15 @@ class PCO_Admin {
 			array( 'key' => 'autoplay_speed', 'min' => 1000, 'max' => 30000, 'description' => __( 'Milliseconds between automatic slide transitions (e.g. 5000 = 5 seconds).', 'pco-events-carousel' ) )
 		);
 
+		add_settings_field(
+			'show_summary',
+			__( 'Show Summary', 'pco-events-carousel' ),
+			array( $this, 'render_checkbox_field' ),
+			'pco-events-carousel',
+			'pco_display',
+			array( 'key' => 'show_summary', 'label' => __( 'Overlay summary information for events on the carousel.', 'pco-events-carousel' ) )
+		);
+
 		// ---- Section: Caching ----
 		add_settings_section(
 			'pco_cache',
@@ -151,6 +160,7 @@ class PCO_Admin {
 		$clean['cache_minutes']  = min( 1440, max( 1,  intval( $input['cache_minutes']  ?? 30    ) ) );
 		$clean['autoplay']       = ! empty( $input['autoplay'] ) ? 1 : 0;
 		$clean['autoplay_speed'] = min( 30000, max( 1000, intval( $input['autoplay_speed'] ?? 5000 ) ) );
+		$clean['show_summary']   = ! empty( $input['show_summary'] ) ? 1 : 0;
 
 		// Flush the cache whenever settings are saved so changes take effect immediately.
 		PCO_API::get_instance()->flush_cache();
@@ -290,6 +300,11 @@ class PCO_Admin {
 						<td><code>autoplay_speed</code></td>
 						<td><?php echo esc_html( get_option( self::OPTION_NAME )['autoplay_speed'] ?? 5000 ); ?></td>
 						<td><?php esc_html_e( 'Override autoplay speed in milliseconds.', 'pco-events-carousel' ); ?></td>
+					</tr>
+					<tr>
+						<td><code>show_summary</code></td>
+						<td><code>true</code> / <code>false</code></td>
+						<td><?php esc_html_e( 'Override the setting to show event summaries on the carousel.', 'pco-events-carousel' ); ?></td>
 					</tr>
 				</tbody>
 			</table>

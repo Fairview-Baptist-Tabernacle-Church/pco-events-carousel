@@ -54,6 +54,7 @@ function pco_carousel_activate() {
 			'max_events'      => 12,
 			'autoplay'        => 1,
 			'autoplay_speed'  => 5000,
+			'show_summary'    => 1,
 		) );
 	}
 }

@@ -12,7 +12,7 @@
 
   --pco-carousel-caption-bg: rgba(0, 0, 0, 0.62);
   --pco-carousel-caption-color: #ffffff;
-  --pco-carousel-caption-padding: 1rem 1.25rem 1.25rem;
+  --pco-carousel-caption-padding: 1rem 1.25rem 2rem;
 
   --pco-carousel-btn-size: 44px;
   --pco-carousel-btn-bg: rgba(255, 255, 255, 0.9);
@@ -122,7 +122,7 @@
   left: 0;
   right: 0;
   padding: var(--pco-carousel-caption-padding);
-  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%);
+  background: linear-gradient(to top, rgba(0,0,0,0.80) 75%, rgba(0,0,0,0) 100%);
   color: var(--pco-carousel-caption-color);
 }
 

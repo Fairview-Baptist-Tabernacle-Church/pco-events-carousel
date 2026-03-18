@@ -86,7 +86,7 @@ defined( 'ABSPATH' ) || exit;
 								<?php echo esc_html( $event['next_start_display'] ); ?>
 							</p>
 						<?php endif; ?>
-						<?php if ( ! empty( $event['summary'] ) ) : ?>
+						<?php if ( ! empty( $event['summary'] ) && $show_summary ) : ?>
 							<p class="pco-carousel-summary"><?php echo esc_html( $event['summary'] ); ?></p>
 						<?php endif; ?>
 					</div>

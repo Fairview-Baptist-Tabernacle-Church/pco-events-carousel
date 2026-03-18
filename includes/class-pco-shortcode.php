@@ -63,6 +63,7 @@ class PCO_Shortcode {
 	 *   max_events      – integer, overrides global setting
 	 *   autoplay        – "true"|"false"|"1"|"0", overrides global setting
 	 *   autoplay_speed  – integer (ms), overrides global setting
+	 *   show_summary    – "true"|"false"|"1"|"0", overrides global setting
 	 *
 	 * @param array|string $atts Raw shortcode attributes.
 	 * @return string HTML output.
@@ -75,6 +76,7 @@ class PCO_Shortcode {
 				'max_events'     => $opts['max_events']     ?? 12,
 				'autoplay'       => $opts['autoplay']       ?? 1,
 				'autoplay_speed' => $opts['autoplay_speed'] ?? 5000,
+				'show_summary'   => $opts['show_summary']   ?? 1,
 			),
 			$atts,
 			'pco_events_carousel'
@@ -84,7 +86,8 @@ class PCO_Shortcode {
 		$max_events     = max( 1, intval( $atts['max_events'] ) );
 		$autoplay       = filter_var( $atts['autoplay'], FILTER_VALIDATE_BOOLEAN );
 		$autoplay_speed = max( 500, intval( $atts['autoplay_speed'] ) );
-
+		$show_summary   = filter_var( $atts['show_summary'], FILTER_VALIDATE_BOOLEAN );
+		
 		// Fetch events.
 		$events = PCO_API::get_instance()->get_upcoming_events();
 
